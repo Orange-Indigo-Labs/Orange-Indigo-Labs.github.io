@@ -3,7 +3,7 @@
 ## Hi!
 I am building this site rn!
 
-You can check out the barebones [**Indigo Spec I**](https://Orange-Indigo-Labs.github.io/spec/) page!
+You can check out the barebones [**Indigo Spec I**](https://Orange-Indigo-Labs.github.io/spec/index.html/) page!
 
 ---
 
