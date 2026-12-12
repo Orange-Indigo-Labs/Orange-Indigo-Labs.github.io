@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indigo Spec — Orange Indigo Labs</title>
+  <style>
+    /* =====================================================================
+       THEME & COLORS (Edit these variables to change the look)
+       ===================================================================== */
+    :root {
+      --bg-color: #0b0c10;
+      --surface-color: #14161f;
+      --border-color: #232736;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-indigo: #6366f1;
+      --accent-orange: #f97316;
+      --gradient: linear-gradient(135deg, var(--accent-indigo), var(--accent-orange));
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 96px 0 72px;
+      text-align: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-orange);
+      box-shadow: 0 0 8px var(--accent-orange);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 36px;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-orange);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Spec Table */
+    .spec-box {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 16px;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <nav class="nav">
+        <a href="#" class="brand">
+          <span class="brand-dot"></span>
+          <span id="nav-studio"></span>
+        </a>
+        <div class="nav-links" id="nav-links"></div>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero" style="border-top: none;">
+        <div class="status-badge">
+          <span class="pulse"></span>
+          <span id="hero-status"></span>
+        </div>
+        <h1><span class="gradient-text" id="hero-title"></span></h1>
+        <p id="hero-subtitle"></p>
+        <div class="cta-group" id="hero-buttons"></div>
+      </section>
+
+      <!-- Specs Section (Easy to update once finalized) -->
+      <section id="specs">
+        <div class="section-header">
+          <h2 id="specs-heading"></h2>
+          <p id="specs-subtext"></p>
+        </div>
+        <div class="spec-box" id="specs-list"></div>
+      </section>
+
+      <!-- Core Pillars / Roadmap -->
+      <section id="vision">
+        <div class="section-header">
+          <h2 id="vision-heading"></h2>
+          <p id="vision-subtext"></p>
+        </div>
+        <div class="grid" id="cards-grid"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div id="footer-left"></div>
+      <div id="footer-right"></div>
+    </footer>
+  </div>
+
+  <!-- =======================================================================
+       EASY EDIT CONFIG: Change any text, specs, or links below!
+       ======================================================================= -->
+  <script>
+    const SITE_DATA = {
+      studioName: "Orange Indigo Labs",
+      romName: "Indigo Spec",
+      statusBadge: "In Early Development • Specs Pending",
+      tagline: "A next-generation custom Android experience currently being engineered by Orange Indigo Labs. Final architecture and device targets are still under wraps.",
+
+      // Top right navigation links
+      navLinks: [
+        { label: "Specifications", url: "#specs" },
+        { label: "Vision", url: "#vision" },
+        { label: "GitHub", url: "#" }
+      ],
+
+      // Hero action buttons
+      buttons: [
+        { label: "Follow Updates", url: "#", primary: true },
+        { label: "View Spec Status", url: "#specs", primary: false }
+      ],
+
+      // Technical Specs Table (Replace "TBD" whenever you decide on details)
+      specsSection: {
+        heading: "Technical Specifications",
+        subtext: "Core details are currently being finalized. This sheet will update as milestones are locked in.",
+        items: [
+          { label: "Project Name", value: "Indigo Spec" },
+          { label: "Maintainer", value: "Orange Indigo Labs" },
+          { label: "Android Base", value: "TBD (In Evaluation)" },
+          { label: "Kernel Architecture", value: "TBD" },
+          { label: "Supported Devices", value: "To Be Announced" },
+          { label: "Release Schedule", value: "Early Internal Testing" }
+        ]
+      },
+
+      // Feature / Pillar Cards
+      visionSection: {
+        heading: "What We're Building Toward",
+        subtext: "While exact specifications aren't public yet, Indigo Spec is guided by three core principles.",
+        cards: [
+          {
+            tag: "01 • Performance",
+            title: "Uncluttered Speed",
+            description: "Stripping away unnecessary background overhead to keep frame times consistent and battery drain minimal."
+          },
+          {
+            tag: "02 • Design",
+            title: "Purposeful UI",
+            description: "Clean visual refinements that respect stock Android ergonomics while adding thoughtful customization."
+          },
+          {
+            tag: "03 • Transparency",
+            title: "Open Roadmap",
+            description: "Built iteratively with clear changelogs and community feedback once initial builds are ready."
+          }
+        ]
+      },
+
+      footerLeft: "© 2026 Orange Indigo Labs. All rights reserved.",
+      footerRight: "Android is a trademark of Google LLC."
+    };
+
+    /* =======================================================================
+       RENDER ENGINE (No need to edit below this line)
+       ======================================================================= */
+    document.title = `${SITE_DATA.romName} — ${SITE_DATA.studioName}`;
+document.getElementById("nav-studio").textContent = SITE_DATA.studioName;
+document.getElementById("hero-status").textContent = SITE_DATA.statusBadge;
+document.getElementById("hero-title").textContent = SITE_DATA.romName;
+document.getElementById("hero-subtitle").textContent = SITE_DATA.tagline;
+// Render Nav Links
+const navContainer = document.getElementById("nav-links");
+SITE_DATA.navLinks.forEach(link => {
+const a = document.createElement("a");
+a.href = link.url;
+a.textContent = link.label;
+navContainer.appendChild(a);
+});
+// Render Hero Buttons
+const btnContainer = document.getElementById("hero-buttons");
+SITE_DATA.buttons.forEach(btn => {
+const a = document.createElement("a");
+a.href = btn.url;
+a.textContent = btn.label;
+a.className = btn ${btn.primary ? "btn-primary" : "btn-secondary"};
+btnContainer.appendChild(a);
+});
+// Render Specs Table
+document.getElementById("specs-heading").textContent = SITE_DATA.specsSection.heading;
+document.getElementById("specs-subtext").textContent = SITE_DATA.specsSection.subtext;
+const specsContainer = document.getElementById("specs-list");
+SITE_DATA.specsSection.items.forEach(spec => {
+const row = document.createElement("div");
+row.className = "spec-row";
+row.innerHTML = <span class="spec-label">${spec.label}</span> <span class="spec-value">${spec.value}</span>;
+specsContainer.appendChild(row);
+});
+// Render Vision Cards
+document.getElementById("vision-heading").textContent = SITE_DATA.visionSection.heading;
+document.getElementById("vision-subtext").textContent = SITE_DATA.visionSection.subtext;
+const cardsContainer = document.getElementById("cards-grid");
+SITE_DATA.visionSection.cards.forEach(card => {
+const div = document.createElement("div");
+div.className = "card";
+div.innerHTML = `
+${card.tag}
+${card.title}
+${card.description}
+`;
+cardsContainer.appendChild(div);
+});
+// Render Footer
+document.getElementById("footer-left").textContent = SITE_DATA.footerLeft;
+document.getElementById("footer-right").textContent = SITE_DATA.footerRight;
